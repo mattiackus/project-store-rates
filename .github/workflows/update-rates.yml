@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   update-rates:
-    name: Atualizar cotações do Discord
+    name: Atualizar cotações e membros do Discord
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -39,4 +39,5 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           USD_CHANNEL_ID: ${{ secrets.USD_CHANNEL_ID }}
           USDT_CHANNEL_ID: ${{ secrets.USDT_CHANNEL_ID }}
+          MEMBER_COUNT_CHANNEL_ID: ${{ secrets.MEMBER_COUNT_CHANNEL_ID }}
         run: python update_rates.py
