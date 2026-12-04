@@ -1,31 +1,35 @@
 # Project Store Rates
 
-Bot que atualiza automaticamente dois canais do Discord com as cotações USD/BRL e USDT/BRL.
+Bot que atualiza automaticamente os canais do Discord com as cotações USD/BRL e USDT/BRL e, opcionalmente, a contagem de membros do servidor.
 
-## Secrets obrigatórios
+## Secrets
 
-No GitHub, abra **Settings → Secrets and variables → Actions** e confirme que existem estes três Repository Secrets:
+No GitHub, abra **Settings → Secrets and variables → Actions** e configure:
 
 - `DISCORD_TOKEN`
 - `USD_CHANNEL_ID`
 - `USDT_CHANNEL_ID`
+- `MEMBER_COUNT_CHANNEL_ID` (opcional; ID do canal que exibirá a contagem de membros)
 
-Não compartilhe o token e nunca o coloque neste repositório.
+Nunca compartilhe o token nem o coloque neste repositório.
 
-## Permissões no Discord
+## Permissões do bot
 
-O bot precisa da permissão **Manage Channels (Gerenciar canais)** e acesso aos dois canais. Os IDs devem ser numéricos e corresponder aos canais corretos.
+O bot precisa de **Manage Channels (Gerenciar canais)** e acesso aos canais que serão renomeados.
+
+## Contador de membros
+
+Crie um canal de voz ou texto para o contador e adicione o ID dele ao Secret `MEMBER_COUNT_CHANNEL_ID`. O script identifica o servidor por esse canal e consulta a contagem aproximada disponibilizada pela API do Discord. O nome será atualizado no mesmo ciclo das cotações, a cada 10 minutos. A contagem é aproximada e não muda instantaneamente quando alguém entra ou sai.
 
 ## Funcionamento
 
 - Atualização automática programada a cada 10 minutos.
-- Também é possível iniciar uma execução manual em **Actions → Project Store Rates → Run workflow**.
+- Execução manual em **Actions → Project Store Rates → Run workflow**.
 - O GitHub pode atrasar execuções agendadas.
-- Em repositórios públicos, o GitHub pode desativar workflows agendados após 60 dias sem atividade no repositório.
+- Em repositórios públicos, workflows agendados podem ser desativados após 60 dias sem atividade no repositório.
 
-## Fontes de cotação
+## Fontes
 
 - USD/BRL: Frankfurter.
 - USDT/BRL: CoinGecko.
-
-As cotações são referências fornecidas por serviços externos e podem sofrer atrasos ou indisponibilidade.
+- Membros: API do Discord.
